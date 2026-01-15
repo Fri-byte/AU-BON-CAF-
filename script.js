@@ -24,7 +24,7 @@ function updateCartCount() {
 }
 
 function showNotification(message) {
-  // Create a simple notification
+
   const notification = document.createElement('div');
   notification.style.cssText = `
     position: fixed;
@@ -47,7 +47,7 @@ function showNotification(message) {
   }, 2000);
 }
 
-// Add animation styles
+
 const style = document.createElement('style');
 style.textContent = `
   @keyframes slideIn {
@@ -155,7 +155,7 @@ function changeFeatured(imgSrc) {
   }
 }
 
-// Smooth scroll for navigation links
+
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   anchor.addEventListener('click', function (e) {
     const href = this.getAttribute('href');
@@ -172,7 +172,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   });
 });
 
-// Contact form submission
+
 document.addEventListener('DOMContentLoaded', function() {
   const contactForm = document.getElementById("contactForm");
   if(contactForm) {
@@ -184,5 +184,96 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 });
 
-// Initialize cart count on page load
+
 updateCartCount();
+
+
+function loadProducts() {
+  const products = JSON.parse(localStorage.getItem("products")) || [];
+  const container = document.getElementById("productsContainer");
+  
+  if (!container) return;
+  
+  
+  const visibleProducts = products.filter(p => p.visible !== false);
+  
+  if (visibleProducts.length === 0) {
+    container.innerHTML = '<div class="col-12 text-center"><p>No products available at the moment.</p></div>';
+    return;
+  }
+  
+  container.innerHTML = visibleProducts.map((product, index) => `
+    <div class="col-md-4">
+      <div class="product-card">
+        <div class="product-image-wrapper">
+          <img src="${product.image}" 
+               class="product-img" 
+               alt="${product.name}"
+               onerror="this.src='https://images.unsplash.com/photo-1509042239860-f550ce710b93'">
+          <div class="product-logo">AU BON CAFÉ</div>
+        </div>
+        <div class="product-label">${product.name.toUpperCase()}</div>
+        <p class="product-price">$${product.price.toFixed(2)}</p>
+        <button class="btn btn-brown btn-sm rounded-pill" onclick="addToCart('${product.name.replace(/'/g, "\\'")}', ${product.price})">Add to Cart</button>
+      </div>
+    </div>
+  `).join('');
+  
+  
+  updateFeaturedProduct(visibleProducts[0]);
+  
+  
+  updateThumbnails(visibleProducts.slice(0, 3));
+}
+
+function updateFeaturedProduct(product) {
+  if (!product) return;
+  
+  const featuredImg = document.getElementById("featuredImg");
+  const featuredLabel = document.getElementById("featuredLabel");
+  const featuredPrice = document.getElementById("featuredPrice");
+  const featuredAddToCart = document.getElementById("featuredAddToCart");
+  
+  if (featuredImg) featuredImg.src = product.image;
+  if (featuredLabel) featuredLabel.textContent = product.name;
+  if (featuredPrice) featuredPrice.textContent = `$${product.price.toFixed(2)}`;
+  if (featuredAddToCart) {
+    featuredAddToCart.setAttribute('onclick', `addToCart('${product.name.replace(/'/g, "\\'")}', ${product.price})`);
+  }
+}
+
+function updateThumbnails(products) {
+  const container = document.getElementById("thumbnailsContainer");
+  if (!container) return;
+  
+  if (products.length === 0) {
+    container.innerHTML = '';
+    return;
+  }
+  
+  container.innerHTML = products.map(product => `
+    <img src="${product.image}" 
+         class="thumb-img" 
+         onclick="changeFeatured('${product.image}')"
+         onerror="this.src='https://images.unsplash.com/photo-1509042239860-f550ce710b93'">
+  `).join('');
+}
+
+
+window.addEventListener('storage', function(e) {
+  if (e.key === 'products') {
+    loadProducts();
+  }
+});
+
+
+window.addEventListener('productUpdated', function() {
+  loadProducts();
+});
+
+
+document.addEventListener('DOMContentLoaded', function() {
+  loadProducts();
+  
+  setInterval(loadProducts, 2000);
+});

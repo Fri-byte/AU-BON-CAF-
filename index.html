@@ -10,7 +10,7 @@
 </head>
 <body>
 
-  <!-- Navigation -->
+ 
   <nav class="navbar navbar-expand-lg navbar-light bg-cream shadow-sm fixed-top">
     <div class="container">
       <a class="navbar-brand fw-bold" href="#home">
@@ -29,13 +29,14 @@
           <li class="nav-item"><a class="nav-link" href="#new-arrivals">New Arrivals</a></li>
           <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
           <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="admin.html">Admin</a></li>
           <li class="nav-item"><a class="nav-link" href="#" id="cartBtn">🛒 Cart (<span id="cartCount">0</span>)</a></li>
         </ul>
       </div>
     </div>
   </nav>
 
-  <!-- Hero Section -->
+
   <section id="home" class="hero-section">
     <div class="container">
       <div class="row align-items-center min-vh-100 pt-5">
@@ -59,7 +60,7 @@
     </div>
   </section>
 
-  <!-- About Section -->
+  
   <section id="about" class="about-section py-5">
     <div class="container">
       <div class="row align-items-center">
@@ -67,23 +68,15 @@
           <h5 class="text-uppercase text-muted mb-2">Sip the Magic, Savor the Moment</h5>
           <h1 class="fw-bold mb-3">What's your <span class="text-brown">story?</span></h1>
           <div class="mb-3">
-            <h3 class="d-inline text-brown">$4.9</h3>
+            <h3 class="d-inline text-brown" id="featuredPrice">₱299</h3>
             <span class="text-warning ms-2">★★★★★</span>
           </div>
-          <p class="lead mb-4">
+          <p class="lead mb-4" id="featuredDescription">
             A smooth blend of rich espresso, creamy froth, and hints of vanilla and caramel—crafted to refresh and delight with every sip.
           </p>
-          <button class="btn btn-brown btn-lg rounded-pill mb-4" onclick="addToCart('BeanBreeze', 4.9)">Add to Cart</button>
-          <div class="d-flex gap-2">
-            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93" 
-                 class="thumb-img" 
-                 onclick="changeFeatured('https://images.unsplash.com/photo-1509042239860-f550ce710b93')">
-            <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0" 
-                 class="thumb-img" 
-                 onclick="changeFeatured('https://images.unsplash.com/photo-1504754524776-8f4f37790ca0')">
-            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348" 
-                 class="thumb-img" 
-                 onclick="changeFeatured('https://images.unsplash.com/photo-1511920170033-f8396924c348')">
+          <button class="btn btn-brown btn-lg rounded-pill mb-4" id="featuredAddToCart" onclick="addToCart('BeanBreeze', 4.9)">Add to Cart</button>
+          <div class="d-flex gap-2" id="thumbnailsContainer">
+          
           </div>
         </div>
         <div class="col-lg-6 text-center">
@@ -91,7 +84,7 @@
             <img id="featuredImg" 
                  src="https://images.unsplash.com/photo-1509042239860-f550ce710b93" 
                  class="img-fluid rounded-4">
-            <div class="featured-label text-center text-white fw-bold">
+            <div class="featured-label text-center text-white fw-bold" id="featuredLabel">
               BeanBreeze
             </div>
           </div>
@@ -100,57 +93,19 @@
     </div>
   </section>
 
-  <!-- New Arrivals Section -->
+  
   <section id="new-arrivals" class="new-arrivals-section py-5">
     <div class="container">
       <div class="section-banner mb-5">
         <h2 class="section-title">NEW ARRIVALS</h2>
       </div>
-      <div class="row g-4">
-        <div class="col-md-4">
-          <div class="product-card">
-            <div class="product-image-wrapper">
-              <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93" 
-                   class="product-img" 
-                   alt="Caramel Swirl">
-              <div class="product-logo">AU BON CAFÉ</div>
-            </div>
-            <div class="product-label">CARAMEL SWIRL</div>
-            <p class="product-price">$5.2</p>
-            <button class="btn btn-brown btn-sm rounded-pill" onclick="addToCart('Caramel Swirl', 5.2)">Add to Cart</button>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="product-card">
-            <div class="product-image-wrapper">
-              <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348" 
-                   class="product-img" 
-                   alt="Mocha Bliss">
-              <div class="product-logo">AU BON CAFÉ</div>
-            </div>
-            <div class="product-label">MOCHA BLISS</div>
-            <p class="product-price">$5.5</p>
-            <button class="btn btn-brown btn-sm rounded-pill" onclick="addToCart('Mocha Bliss', 5.5)">Add to Cart</button>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="product-card">
-            <div class="product-image-wrapper">
-              <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0" 
-                   class="product-img" 
-                   alt="Vanilla Frost">
-              <div class="product-logo">AU BON CAFÉ</div>
-            </div>
-            <div class="product-label">VANILLA FROST</div>
-            <p class="product-price">$4.9</p>
-            <button class="btn btn-brown btn-sm rounded-pill" onclick="addToCart('Vanilla Frost', 4.9)">Add to Cart</button>
-          </div>
-        </div>
+      <div class="row g-4" id="productsContainer">
+        
       </div>
     </div>
   </section>
 
-  <!-- Services Section -->
+
   <section id="services" class="services-section py-5">
     <div class="container">
       <div class="section-banner mb-5">
@@ -193,7 +148,7 @@
     </div>
   </section>
 
-  <!-- Contact Section -->
+
   <section id="contact" class="contact-section py-5">
     <div class="container">
       <div class="row">
@@ -223,7 +178,7 @@
     </div>
   </section>
 
-  <!-- Subscribe Section -->
+ 
   <section class="subscribe-section py-5">
     <div class="container">
       <div class="row align-items-center">
@@ -251,14 +206,14 @@
     </div>
   </section>
 
-  <!-- Footer -->
+  
   <footer class="footer-section">
     <div class="container">
       <div class="footer-text">Au Bon Cafe Au Bon Cafe Au Bon Cafe Au Bon Cafe Au Bon Cafe</div>
     </div>
   </footer>
 
-  <!-- Cart Modal -->
+ 
   <div class="modal fade" id="cartModal" tabindex="-1">
     <div class="modal-dialog">
       <div class="modal-content">
